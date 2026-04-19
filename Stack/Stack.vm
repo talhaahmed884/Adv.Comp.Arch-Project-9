@@ -1,0 +1,118 @@
+function Stack.new 0
+    push constant 1
+    call Memory.alloc 1
+    pop pointer 0
+    push constant 0
+    pop this 0
+    push pointer 0
+    return
+function Stack.push 0
+    push argument 0
+    pop pointer 0
+    push argument 1
+    push this 0
+    call Node.new 2
+    pop this 0
+    push constant 0
+    return
+function Stack.pop 2
+    push argument 0
+    pop pointer 0
+    push this 0
+    push constant 0
+    eq
+    not
+    if-goto Stack_1
+    push constant 0
+    return
+    goto Stack_0
+label Stack_1
+label Stack_0
+    push this 0
+    pop local 0
+    push this 0
+    call Node.getNextNode 1
+    pop this 0
+    push local 0
+    call Node.getData 1
+    pop local 1
+    push local 0
+    call Node.dispose 1
+    pop temp 0
+    push local 1
+    return
+function Stack.print 1
+    push argument 0
+    pop pointer 0
+    push constant 1
+    call String.new 1
+    push constant 91
+    call String.appendChar 2
+    call Output.printString 1
+    pop temp 0
+    push this 0
+    pop local 0
+label Stack_2
+    push local 0
+    push constant 0
+    eq
+    not
+    not
+    if-goto Stack_3
+    push local 0
+    call Node.getData 1
+    call Output.printInt 1
+    pop temp 0
+    push local 0
+    call Node.getNextNode 1
+    push constant 0
+    eq
+    not
+    not
+    if-goto Stack_5
+    push constant 2
+    call String.new 1
+    push constant 44
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    call Output.printString 1
+    pop temp 0
+    goto Stack_4
+label Stack_5
+label Stack_4
+    push local 0
+    call Node.getNextNode 1
+    pop local 0
+    goto Stack_2
+label Stack_3
+    push constant 1
+    call String.new 1
+    push constant 93
+    call String.appendChar 2
+    call Output.printString 1
+    pop temp 0
+    call Output.println 0
+    pop temp 0
+    push constant 0
+    return
+function Stack.dispose 0
+    push argument 0
+    pop pointer 0
+label Stack_6
+    push this 0
+    push constant 0
+    eq
+    not
+    not
+    if-goto Stack_7
+    push pointer 0
+    call Stack.pop 1
+    pop temp 0
+    goto Stack_6
+label Stack_7
+    push pointer 0
+    call Memory.deAlloc 1
+    pop temp 0
+    push constant 0
+    return

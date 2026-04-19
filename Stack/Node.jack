@@ -1,0 +1,24 @@
+class Node {
+    field int data;
+    field Node nextNode;
+
+    constructor Node new(int d, Node next) {
+        let data = d;
+        let nextNode = next;
+
+        return this;
+    }
+
+    method int getData() {
+        return data;
+    }
+
+    method Node getNextNode() {
+        return nextNode;
+    }
+
+    method void dispose() {
+        do Memory.deAlloc(this); 
+        return;
+    }
+}

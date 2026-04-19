@@ -1,0 +1,81 @@
+class Main {
+    function void main() {
+        var Stack stack;
+        var int data;
+        let stack = Stack.new();
+
+        do stack.push(1);
+        do stack.push(2);
+        do stack.push(3);
+        do stack.push(4);
+        do stack.push(5);
+
+        do Output.printString("Stack: ");
+        do stack.print();
+        do Output.println();
+
+        let data = stack.pop();
+
+        do Output.printString("Popped value: ");
+        do Output.printInt(data);
+        do Output.println();
+
+        do Output.printString("Stack: ");
+        do stack.print();
+        do Output.println();
+
+        let data = stack.pop();
+
+        do Output.printString("Popped value: ");
+        do Output.printInt(data);
+        do Output.println();
+
+        do Output.printString("Stack: ");
+        do stack.print();
+        do Output.println();
+
+        let data = stack.pop();
+
+        do Output.printString("Popped value: ");
+        do Output.printInt(data);
+        do Output.println();
+
+        do Output.printString("Stack: ");
+        do stack.print();
+        do Output.println();
+
+        let data = stack.pop();
+
+        do Output.printString("Popped value: ");
+        do Output.printInt(data);
+        do Output.println();
+
+        do Output.printString("Stack: ");
+        do stack.print();
+        do Output.println();
+
+        let data = stack.pop();
+
+        do Output.printString("Popped value: ");
+        do Output.printInt(data);
+        do Output.println();
+
+        do Output.printString("Stack: ");
+        do stack.print();
+        do Output.println();
+
+        let data = stack.pop();
+
+        do Output.printString("Popped value: ");
+        do Output.printInt(data);
+        do Output.println();
+
+        do Output.printString("Stack: ");
+        do stack.print();
+        do Output.println();
+
+        do stack.dispose();
+
+        return;
+    }
+}

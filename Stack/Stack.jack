@@ -1,0 +1,62 @@
+class Stack {
+    field Node top;
+
+    constructor Stack new() {
+        let top = null;
+        return this;
+    }
+
+    method void push(int data) {
+        let top = Node.new(data, top);
+        return;
+    }
+
+    method int pop() {
+        var Node temp;
+        var int data;
+
+        if (top = null) {
+            return 0;
+        }
+
+        let temp = top;
+        let top = top.getNextNode();
+
+        let data = temp.getData();
+        do temp.dispose();
+
+        return data;
+    }
+
+    method void print() {
+        var Node temp;
+
+        do Output.printString("[");
+
+        let temp = top;
+
+        while (~(temp = null)) {
+            do Output.printInt(temp.getData());
+            
+            if (~(temp.getNextNode() = null)){
+                do Output.printString(", ");
+            }
+            
+            let temp = temp.getNextNode();
+        }
+
+        do Output.printString("]");
+        do Output.println();
+
+        return;
+    }
+
+    method void dispose() {
+        while (~(top = null)) {
+            do pop();
+        }
+
+        do Memory.deAlloc(this); 
+        return;
+    }
+}
